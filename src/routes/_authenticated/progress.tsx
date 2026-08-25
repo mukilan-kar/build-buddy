@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/progress")({
       { property: "og:description", content: "Mood trends, streaks and goals in one calm view." },
     ],
   }),
-  component: ProgressPage;
+  component: ProgressPage,
 });
 
 function ProgressPage() {

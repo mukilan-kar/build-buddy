@@ -46,7 +46,7 @@ export const Route = createFileRoute("/onboarding")({
 
 function Onboarding() {
   const [step, setStep] = useState(0);
-  const slide = slides[step];
+  const slide = slides[step] ?? slides[0];
   const Icon = slide.icon;
   const isLast = step === slides.length - 1;
 
