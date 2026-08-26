@@ -19,7 +19,6 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedCalmRouteImport } from './routes/_authenticated/calm'
 import { Route as AuthenticatedGrowRouteImport } from './routes/_authenticated/grow'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
-import { Route as AuthenticatedJournalRouteImport } from './routes/_authenticated/journal'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 
@@ -72,11 +71,6 @@ const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedJournalRoute = AuthenticatedJournalRouteImport.update({
-  id: '/journal',
-  path: '/journal',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -98,7 +92,6 @@ export interface FileRoutesByFullPath {
   '/calm': typeof AuthenticatedCalmRoute
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
-  '/journal': typeof AuthenticatedJournalRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
 }
@@ -112,7 +105,6 @@ export interface FileRoutesByTo {
   '/calm': typeof AuthenticatedCalmRoute
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
-  '/journal': typeof AuthenticatedJournalRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
 }
@@ -128,7 +120,6 @@ export interface FileRoutesById {
   '/_authenticated/calm': typeof AuthenticatedCalmRoute
   '/_authenticated/grow': typeof AuthenticatedGrowRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
-  '/_authenticated/journal': typeof AuthenticatedJournalRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
 }
@@ -144,7 +135,6 @@ export interface FileRouteTypes {
     | '/calm'
     | '/grow'
     | '/home'
-    | '/journal'
     | '/profile'
     | '/progress'
   fileRoutesByTo: FileRoutesByTo
@@ -158,7 +148,6 @@ export interface FileRouteTypes {
     | '/calm'
     | '/grow'
     | '/home'
-    | '/journal'
     | '/profile'
     | '/progress'
   id:
@@ -173,7 +162,6 @@ export interface FileRouteTypes {
     | '/_authenticated/calm'
     | '/_authenticated/grow'
     | '/_authenticated/home'
-    | '/_authenticated/journal'
     | '/_authenticated/profile'
     | '/_authenticated/progress'
   fileRoutesById: FileRoutesById
@@ -260,13 +248,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHomeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/journal': {
-      id: '/_authenticated/journal'
-      path: '/journal'
-      fullPath: '/journal'
-      preLoaderRoute: typeof AuthenticatedJournalRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -288,7 +269,6 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCalmRoute: typeof AuthenticatedCalmRoute
   AuthenticatedGrowRoute: typeof AuthenticatedGrowRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
-  AuthenticatedJournalRoute: typeof AuthenticatedJournalRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
 }
@@ -297,7 +277,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCalmRoute: AuthenticatedCalmRoute,
   AuthenticatedGrowRoute: AuthenticatedGrowRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
-  AuthenticatedJournalRoute: AuthenticatedJournalRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
 }
