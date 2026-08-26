@@ -14,6 +14,107 @@ export type Database = {
   }
   public: {
     Tables: {
+      journal_entries: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          prompt: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          prompt?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          prompt?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mood_entries: {
+        Row: {
+          created_at: string
+          id: string
+          mood_label: string
+          mood_score: number
+          mood_tags: string[]
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          mood_label: string
+          mood_score: number
+          mood_tags?: string[]
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mood_label?: string
+          mood_score?: number
+          mood_tags?: string[]
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      nlp_analysis: {
+        Row: {
+          affirmation: string
+          created_at: string
+          emotional_patterns: string[]
+          id: string
+          journal_id: string
+          recommendation: string
+          sentiment: string
+          supportive_observation: string
+          user_id: string
+        }
+        Insert: {
+          affirmation: string
+          created_at?: string
+          emotional_patterns?: string[]
+          id?: string
+          journal_id: string
+          recommendation: string
+          sentiment: string
+          supportive_observation: string
+          user_id: string
+        }
+        Update: {
+          affirmation?: string
+          created_at?: string
+          emotional_patterns?: string[]
+          id?: string
+          journal_id?: string
+          recommendation?: string
+          sentiment?: string
+          supportive_observation?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "nlp_analysis_journal_id_fkey"
+            columns: ["journal_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
