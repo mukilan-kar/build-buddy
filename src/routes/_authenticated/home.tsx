@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookHeart, Wind, Sprout, Sparkles, Flame } from "lucide-react";
+import { BookHeart, Wind, Sparkles, Flame, SmilePlus } from "lucide-react";
 import { AppShell } from "@/components/mindlift/AppShell";
 import { SectionCard } from "@/components/mindlift/SectionCard";
 import { useAuth } from "@/hooks/use-auth";
 import { profileQueryOptions } from "@/lib/profile";
+import { latestMoodQueryOptions, moodEmoji } from "@/lib/mood";
+import { journalListQueryOptions } from "@/lib/journal";
 
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
@@ -22,9 +24,9 @@ export const Route = createFileRoute("/_authenticated/home")({
 });
 
 const quickActions = [
-  { to: "/journal", label: "New entry", icon: BookHeart, tone: "bg-gradient-primary" },
+  { to: "/journal/new", label: "New entry", icon: BookHeart, tone: "bg-gradient-primary" },
+  { to: "/mood", label: "Check mood", icon: SmilePlus, tone: "bg-gradient-peach" },
   { to: "/calm", label: "Breathe", icon: Wind, tone: "bg-gradient-sage" },
-  { to: "/grow", label: "Confidence", icon: Sprout, tone: "bg-gradient-peach" },
 ] as const;
 
 function greeting() {
