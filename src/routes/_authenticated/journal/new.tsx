@@ -43,7 +43,7 @@ function NewEntryPage() {
       navigate({
         to: "/journal/$entryId",
         params: { entryId: entry.id },
-        search: analyze ? { analyze: true } : undefined,
+        search: { analyze },
       });
     } catch {
       toast.error("We couldn't save your entry. Please try again.");
