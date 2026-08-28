@@ -39,6 +39,8 @@ function greeting() {
 function HomePage() {
   const { user } = useAuth();
   const { data: profile } = useQuery(profileQueryOptions(user?.id));
+  const { data: latestMood } = useQuery(latestMoodQueryOptions(user?.id));
+  const { data: entries } = useQuery(journalListQueryOptions(user?.id));
   const name = profile?.full_name?.split(" ")[0] || "friend";
 
   return (
