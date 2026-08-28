@@ -31,22 +31,51 @@ function Splash() {
     if (loading) return;
     const timer = setTimeout(() => {
       navigate({ to: session ? "/home" : "/onboarding", replace: true });
-    }, 1200);
+    }, 4200);
     return () => clearTimeout(timer);
   }, [loading, session, navigate]);
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center bg-gradient-calm px-8 text-center">
+    <div className="mx-auto flex min-h-screen w-full max-w-md flex-col items-center justify-center bg-gradient-calm px-8 py-10 text-center">
       <div className="animate-breathe">
         <Logo showWordmark={false} />
       </div>
-      <h1 className="mt-6 font-heading text-3xl font-extrabold tracking-tight text-foreground">
-        Mind<span className="text-primary">Lift</span>
+      <h1 className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-foreground">
+        MIND<span className="text-primary">LIFT</span>
       </h1>
-      <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-        A calm, private space to understand your feelings and grow every day.
+      <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
+        A Mobile Application Platform for Psychological Wellness
       </p>
-      <p className="mt-10 text-xs text-muted-foreground">Preparing your space…</p>
+
+      <div className="mt-8 w-full space-y-5 rounded-3xl bg-card/70 p-5 shadow-soft">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Developed by
+          </p>
+          <p className="mt-1 font-heading text-sm font-bold text-foreground">MUKILAN KAR</p>
+          <p className="font-heading text-sm font-bold text-foreground">GOKUL V</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            B.Sc. Computer Science
+            <br />
+            (Data Science and Analytics)
+          </p>
+        </div>
+
+        <div className="border-t border-border pt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Under the guidance of
+          </p>
+          <p className="mt-1 font-heading text-sm font-bold text-foreground">
+            D. SUBHA SHREE, MCA., Ph.D.
+          </p>
+          <p className="text-xs text-muted-foreground">Assistant Professor</p>
+          <p className="mt-1 text-xs font-medium text-foreground">
+            SSM College of Arts and Science
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-8 text-xs text-muted-foreground">Preparing your space…</p>
     </div>
   );
 }

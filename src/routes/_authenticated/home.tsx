@@ -39,6 +39,8 @@ function greeting() {
 function HomePage() {
   const { user } = useAuth();
   const { data: profile } = useQuery(profileQueryOptions(user?.id));
+  const { data: latestMood } = useQuery(latestMoodQueryOptions(user?.id));
+  const { data: entries } = useQuery(journalListQueryOptions(user?.id));
   const name = profile?.full_name?.split(" ")[0] || "friend";
 
   return (
@@ -80,26 +82,68 @@ function HomePage() {
         </div>
 
         <SectionCard>
-          <div className="flex items-center justify-between">
+          {latestMood ? (
             <div>
-              <h2 className="font-heading text-base font-bold text-foreground">Today's mood</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Mood check-in arrives in the next phase.
-              </p>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="font-heading text-base font-bold text-foreground">Today's mood</h2>
+                  <p className="mt-1 text-sm font-semibold text-foreground">
+                    {latestMood.mood_label}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Score: {latestMood.mood_score}/10
+                  </p>
+                </div>
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-2xl">
+                  {moodEmoji(latestMood.mood_label)}
+                </span>
+              </div>
+              {latestMood.mood_tags?.length ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {latestMood.mood_tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              <Link
+                to="/mood"
+                className="mt-3 inline-flex text-xs font-semibold text-primary"
+              >
+                Check in again
+              </Link>
             </div>
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-accent text-2xl">
-              🙂
-            </span>
-          </div>
+          ) : (
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="font-heading text-base font-bold text-foreground">
+                  How are you feeling today?
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  A quick check-in takes less than a minute.
+                </p>
+              </div>
+              <Link
+                to="/mood"
+                className="shrink-0 rounded-2xl bg-gradient-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft"
+              >
+                Check in
+              </Link>
+            </div>
+          )}
         </SectionCard>
 
         <SectionCard>
           <h2 className="font-heading text-base font-bold text-foreground">Progress snapshot</h2>
           <div className="mt-3 grid grid-cols-3 gap-3 text-center">
             {[
-              { label: "Streak", value: "0" },
-              { label: "Entries", value: "0" },
-              { label: "Sessions", value: "0" },
+              { label: "Mood logs", value: latestMood ? "1+" : "0" },
+              { label: "Entries", value: String(entries?.length ?? 0) },
+              { label: "Insights", value: String(entries?.filter((e) => e.nlp_analysis?.length).length ?? 0) },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl bg-muted px-2 py-3">
                 <p className="font-heading text-xl font-bold text-foreground">{stat.value}</p>
