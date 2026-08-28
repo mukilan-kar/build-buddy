@@ -141,9 +141,9 @@ function HomePage() {
           <h2 className="font-heading text-base font-bold text-foreground">Progress snapshot</h2>
           <div className="mt-3 grid grid-cols-3 gap-3 text-center">
             {[
-              { label: "Streak", value: "0" },
-              { label: "Entries", value: "0" },
-              { label: "Sessions", value: "0" },
+              { label: "Mood logs", value: latestMood ? "1+" : "0" },
+              { label: "Entries", value: String(entries?.length ?? 0) },
+              { label: "Insights", value: String(entries?.filter((e) => e.nlp_analysis?.length).length ?? 0) },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl bg-muted px-2 py-3">
                 <p className="font-heading text-xl font-bold text-foreground">{stat.value}</p>
