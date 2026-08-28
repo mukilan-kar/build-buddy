@@ -14,6 +14,83 @@ export type Database = {
   }
   public: {
     Tables: {
+      activities: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          duration_seconds: number
+          id: string
+          instructions: string[]
+          intensity: string
+          slug: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          duration_seconds: number
+          id?: string
+          instructions?: string[]
+          intensity: string
+          slug: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          duration_seconds?: number
+          id?: string
+          instructions?: string[]
+          intensity?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      activity_completions: {
+        Row: {
+          activity_id: string
+          after_mood: number | null
+          before_mood: number | null
+          completed_at: string
+          duration_seconds: number | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          activity_id: string
+          after_mood?: number | null
+          before_mood?: number | null
+          completed_at?: string
+          duration_seconds?: number | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          activity_id?: string
+          after_mood?: number | null
+          before_mood?: number | null
+          completed_at?: string
+          duration_seconds?: number | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activity_completions_activity_id_fkey"
+            columns: ["activity_id"]
+            isOneToOne: false
+            referencedRelation: "activities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       journal_entries: {
         Row: {
           content: string
@@ -136,6 +213,33 @@ export type Database = {
           full_name?: string | null
           id?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      quick_notes: {
+        Row: {
+          completed: boolean
+          content: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          content: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          content?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
