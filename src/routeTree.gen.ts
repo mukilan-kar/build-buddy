@@ -20,6 +20,7 @@ import { Route as AuthenticatedCalmRouteImport } from './routes/_authenticated/c
 import { Route as AuthenticatedGrowRouteImport } from './routes/_authenticated/grow'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedMoodRouteImport } from './routes/_authenticated/mood'
+import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal/index'
@@ -80,6 +81,11 @@ const AuthenticatedMoodRoute = AuthenticatedMoodRouteImport.update({
   path: '/mood',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
+  '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
+  '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/_authenticated/grow': typeof AuthenticatedGrowRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/mood': typeof AuthenticatedMoodRoute
+  '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
@@ -174,6 +183,7 @@ export interface FileRouteTypes {
     | '/grow'
     | '/home'
     | '/mood'
+    | '/notes'
     | '/profile'
     | '/progress'
     | '/journal/$entryId'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/grow'
     | '/home'
     | '/mood'
+    | '/notes'
     | '/profile'
     | '/progress'
     | '/journal/$entryId'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/_authenticated/grow'
     | '/_authenticated/home'
     | '/_authenticated/mood'
+    | '/_authenticated/notes'
     | '/_authenticated/profile'
     | '/_authenticated/progress'
     | '/_authenticated/journal/$entryId'
@@ -305,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMoodRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/notes': {
+      id: '/_authenticated/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof AuthenticatedNotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -348,6 +367,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGrowRoute: typeof AuthenticatedGrowRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedMoodRoute: typeof AuthenticatedMoodRoute
+  AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
@@ -360,6 +380,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGrowRoute: AuthenticatedGrowRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedMoodRoute: AuthenticatedMoodRoute,
+  AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
