@@ -23,6 +23,7 @@ import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedCalmIndexRouteImport } from './routes/_authenticated/calm/index'
+import { Route as AuthenticatedCalmSlugRouteImport } from './routes/_authenticated/calm/$slug'
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal/index'
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal/$entryId'
 import { Route as AuthenticatedJournalNewRouteImport } from './routes/_authenticated/journal/new'
@@ -96,6 +97,11 @@ const AuthenticatedCalmIndexRoute = AuthenticatedCalmIndexRouteImport.update({
   path: '/calm/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCalmSlugRoute = AuthenticatedCalmSlugRouteImport.update({
+  id: '/calm/$slug',
+  path: '/calm/$slug',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedJournalIndexRoute =
   AuthenticatedJournalIndexRouteImport.update({
     id: '/journal/',
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
+  '/calm/$slug': typeof AuthenticatedCalmSlugRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
   '/calm/': typeof AuthenticatedCalmIndexRoute
@@ -145,6 +152,7 @@ export interface FileRoutesByTo {
   '/notes': typeof AuthenticatedNotesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/progress': typeof AuthenticatedProgressRoute
+  '/calm/$slug': typeof AuthenticatedCalmSlugRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
   '/calm': typeof AuthenticatedCalmIndexRoute
@@ -165,6 +173,7 @@ export interface FileRoutesById {
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
+  '/_authenticated/calm/$slug': typeof AuthenticatedCalmSlugRoute
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/_authenticated/journal/new': typeof AuthenticatedJournalNewRoute
   '/_authenticated/calm/': typeof AuthenticatedCalmIndexRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/profile'
     | '/progress'
+    | '/calm/$slug'
     | '/journal/$entryId'
     | '/journal/new'
     | '/calm/'
@@ -203,6 +213,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/profile'
     | '/progress'
+    | '/calm/$slug'
     | '/journal/$entryId'
     | '/journal/new'
     | '/calm'
@@ -222,6 +233,7 @@ export interface FileRouteTypes {
     | '/_authenticated/notes'
     | '/_authenticated/profile'
     | '/_authenticated/progress'
+    | '/_authenticated/calm/$slug'
     | '/_authenticated/journal/$entryId'
     | '/_authenticated/journal/new'
     | '/_authenticated/calm/'
@@ -338,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCalmIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/calm/$slug': {
+      id: '/_authenticated/calm/$slug'
+      path: '/calm/$slug'
+      fullPath: '/calm/$slug'
+      preLoaderRoute: typeof AuthenticatedCalmSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journal/': {
       id: '/_authenticated/journal/'
       path: '/journal'
@@ -369,6 +388,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
+  AuthenticatedCalmSlugRoute: typeof AuthenticatedCalmSlugRoute
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
   AuthenticatedJournalNewRoute: typeof AuthenticatedJournalNewRoute
   AuthenticatedCalmIndexRoute: typeof AuthenticatedCalmIndexRoute
@@ -382,6 +402,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
+  AuthenticatedCalmSlugRoute: AuthenticatedCalmSlugRoute,
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
   AuthenticatedJournalNewRoute: AuthenticatedJournalNewRoute,
   AuthenticatedCalmIndexRoute: AuthenticatedCalmIndexRoute,
