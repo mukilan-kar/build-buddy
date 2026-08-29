@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/mindlift/AppShell";
 import { ComingSoon } from "@/components/mindlift/SectionCard";
 
-export const Route = createFileRoute("/_authenticated/calm")({
+export const Route = createFileRoute("/_authenticated/calm/")({
   head: () => ({
     meta: [
       { title: "Calm — MindLift" },

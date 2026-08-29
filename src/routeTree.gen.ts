@@ -16,13 +16,13 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthenticatedCalmRouteImport } from './routes/_authenticated/calm'
 import { Route as AuthenticatedGrowRouteImport } from './routes/_authenticated/grow'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedMoodRouteImport } from './routes/_authenticated/mood'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
+import { Route as AuthenticatedCalmIndexRouteImport } from './routes/_authenticated/calm/index'
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal/index'
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal/$entryId'
 import { Route as AuthenticatedJournalNewRouteImport } from './routes/_authenticated/journal/new'
@@ -61,11 +61,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedCalmRoute = AuthenticatedCalmRouteImport.update({
-  id: '/calm',
-  path: '/calm',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedGrowRoute = AuthenticatedGrowRouteImport.update({
   id: '/grow',
   path: '/grow',
@@ -96,6 +91,11 @@ const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
   path: '/progress',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCalmIndexRoute = AuthenticatedCalmIndexRouteImport.update({
+  id: '/calm/',
+  path: '/calm/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedJournalIndexRoute =
   AuthenticatedJournalIndexRouteImport.update({
     id: '/journal/',
@@ -121,7 +121,6 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/calm': typeof AuthenticatedCalmRoute
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
@@ -130,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/progress': typeof AuthenticatedProgressRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
+  '/calm/': typeof AuthenticatedCalmIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRoutesByTo {
@@ -139,7 +139,6 @@ export interface FileRoutesByTo {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/calm': typeof AuthenticatedCalmRoute
   '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
@@ -148,6 +147,7 @@ export interface FileRoutesByTo {
   '/progress': typeof AuthenticatedProgressRoute
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
+  '/calm': typeof AuthenticatedCalmIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRoutesById {
@@ -159,7 +159,6 @@ export interface FileRoutesById {
   '/onboarding': typeof OnboardingRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/_authenticated/calm': typeof AuthenticatedCalmRoute
   '/_authenticated/grow': typeof AuthenticatedGrowRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/mood': typeof AuthenticatedMoodRoute
@@ -168,6 +167,7 @@ export interface FileRoutesById {
   '/_authenticated/progress': typeof AuthenticatedProgressRoute
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/_authenticated/journal/new': typeof AuthenticatedJournalNewRoute
+  '/_authenticated/calm/': typeof AuthenticatedCalmIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRouteTypes {
@@ -179,7 +179,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
-    | '/calm'
     | '/grow'
     | '/home'
     | '/mood'
@@ -188,6 +187,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/journal/$entryId'
     | '/journal/new'
+    | '/calm/'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -197,7 +197,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
-    | '/calm'
     | '/grow'
     | '/home'
     | '/mood'
@@ -206,6 +205,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/journal/$entryId'
     | '/journal/new'
+    | '/calm'
     | '/journal'
   id:
     | '__root__'
@@ -216,7 +216,6 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/register'
     | '/reset-password'
-    | '/_authenticated/calm'
     | '/_authenticated/grow'
     | '/_authenticated/home'
     | '/_authenticated/mood'
@@ -225,6 +224,7 @@ export interface FileRouteTypes {
     | '/_authenticated/progress'
     | '/_authenticated/journal/$entryId'
     | '/_authenticated/journal/new'
+    | '/_authenticated/calm/'
     | '/_authenticated/journal/'
   fileRoutesById: FileRoutesById
 }
@@ -289,13 +289,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/calm': {
-      id: '/_authenticated/calm'
-      path: '/calm'
-      fullPath: '/calm'
-      preLoaderRoute: typeof AuthenticatedCalmRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/grow': {
       id: '/_authenticated/grow'
       path: '/grow'
@@ -338,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProgressRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/calm/': {
+      id: '/_authenticated/calm/'
+      path: '/calm'
+      fullPath: '/calm/'
+      preLoaderRoute: typeof AuthenticatedCalmIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journal/': {
       id: '/_authenticated/journal/'
       path: '/journal'
@@ -363,7 +363,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedCalmRoute: typeof AuthenticatedCalmRoute
   AuthenticatedGrowRoute: typeof AuthenticatedGrowRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedMoodRoute: typeof AuthenticatedMoodRoute
@@ -372,11 +371,11 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
   AuthenticatedJournalNewRoute: typeof AuthenticatedJournalNewRoute
+  AuthenticatedCalmIndexRoute: typeof AuthenticatedCalmIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedCalmRoute: AuthenticatedCalmRoute,
   AuthenticatedGrowRoute: AuthenticatedGrowRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedMoodRoute: AuthenticatedMoodRoute,
@@ -385,6 +384,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedProgressRoute: AuthenticatedProgressRoute,
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
   AuthenticatedJournalNewRoute: AuthenticatedJournalNewRoute,
+  AuthenticatedCalmIndexRoute: AuthenticatedCalmIndexRoute,
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
 }
 
