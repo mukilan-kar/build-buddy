@@ -72,7 +72,7 @@ function HomePage() {
 
         <div>
           <h2 className="mb-3 font-heading text-base font-bold text-foreground">Quick actions</h2>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-4 gap-2">
             {quickActions.map(({ to, label, icon: Icon, tone }) => (
               <Link
                 key={to}
