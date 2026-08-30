@@ -145,6 +145,47 @@ function HomePage() {
         </SectionCard>
 
         <SectionCard>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-foreground">
+                Things to Remember
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {activeNotes > 0
+                  ? `${activeNotes} active note${activeNotes === 1 ? "" : "s"}`
+                  : "Nothing saved yet — add a reminder."}
+              </p>
+            </div>
+            <Link
+              to="/notes"
+              className="shrink-0 rounded-2xl bg-muted px-4 py-2.5 text-sm font-semibold text-foreground"
+            >
+              Open
+            </Link>
+          </div>
+        </SectionCard>
+
+        <SectionCard className="bg-gradient-sage">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-sage-foreground">
+                Take a Calm Break
+              </h2>
+              <p className="mt-1 text-sm text-sage-foreground/90">
+                A few guided breaths can reset your day.
+              </p>
+            </div>
+            <Link
+              to="/calm"
+              className="shrink-0 rounded-2xl bg-background/90 px-4 py-2.5 text-sm font-semibold text-foreground shadow-soft"
+            >
+              Start
+            </Link>
+          </div>
+        </SectionCard>
+
+
+        <SectionCard>
           <h2 className="font-heading text-base font-bold text-foreground">Progress snapshot</h2>
           <div className="mt-3 grid grid-cols-3 gap-3 text-center">
             {[
