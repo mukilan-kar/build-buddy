@@ -29,7 +29,9 @@ const quickActions = [
   { to: "/journal/new", label: "New entry", icon: BookHeart, tone: "bg-gradient-primary" },
   { to: "/mood", label: "Check mood", icon: SmilePlus, tone: "bg-gradient-peach" },
   { to: "/calm", label: "Breathe", icon: Wind, tone: "bg-gradient-sage" },
+  { to: "/notes", label: "Note", icon: StickyNote, tone: "bg-gradient-primary" },
 ] as const;
+
 
 function greeting() {
   const hour = new Date().getHours();
