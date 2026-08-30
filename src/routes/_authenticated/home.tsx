@@ -45,7 +45,10 @@ function HomePage() {
   const { data: profile } = useQuery(profileQueryOptions(user?.id));
   const { data: latestMood } = useQuery(latestMoodQueryOptions(user?.id));
   const { data: entries } = useQuery(journalListQueryOptions(user?.id));
+  const { data: notes } = useQuery(quickNotesQueryOptions(user?.id));
+  const activeNotes = notes?.filter((n) => !n.completed).length ?? 0;
   const name = profile?.full_name?.split(" ")[0] || "friend";
+
 
   return (
     <AppShell title={`${greeting()}, ${name}`} subtitle="How are you feeling right now?">
