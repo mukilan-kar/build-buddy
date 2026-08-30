@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookHeart, Wind, Sparkles, Flame, SmilePlus } from "lucide-react";
+import { BookHeart, Wind, Sparkles, Flame, SmilePlus, StickyNote } from "lucide-react";
 import { AppShell } from "@/components/mindlift/AppShell";
 import { SectionCard } from "@/components/mindlift/SectionCard";
 import { useAuth } from "@/hooks/use-auth";
 import { profileQueryOptions } from "@/lib/profile";
 import { latestMoodQueryOptions, moodEmoji } from "@/lib/mood";
 import { journalListQueryOptions } from "@/lib/journal";
+import { quickNotesQueryOptions } from "@/lib/quick-notes";
+
 
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
@@ -27,7 +29,9 @@ const quickActions = [
   { to: "/journal/new", label: "New entry", icon: BookHeart, tone: "bg-gradient-primary" },
   { to: "/mood", label: "Check mood", icon: SmilePlus, tone: "bg-gradient-peach" },
   { to: "/calm", label: "Breathe", icon: Wind, tone: "bg-gradient-sage" },
+  { to: "/notes", label: "Note", icon: StickyNote, tone: "bg-gradient-primary" },
 ] as const;
+
 
 function greeting() {
   const hour = new Date().getHours();
@@ -41,7 +45,10 @@ function HomePage() {
   const { data: profile } = useQuery(profileQueryOptions(user?.id));
   const { data: latestMood } = useQuery(latestMoodQueryOptions(user?.id));
   const { data: entries } = useQuery(journalListQueryOptions(user?.id));
+  const { data: notes } = useQuery(quickNotesQueryOptions(user?.id));
+  const activeNotes = notes?.filter((n) => !n.completed).length ?? 0;
   const name = profile?.full_name?.split(" ")[0] || "friend";
+
 
   return (
     <AppShell title={`${greeting()}, ${name}`} subtitle="How are you feeling right now?">
@@ -65,7 +72,7 @@ function HomePage() {
 
         <div>
           <h2 className="mb-3 font-heading text-base font-bold text-foreground">Quick actions</h2>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-4 gap-2">
             {quickActions.map(({ to, label, icon: Icon, tone }) => (
               <Link
                 key={to}
@@ -136,6 +143,47 @@ function HomePage() {
             </div>
           )}
         </SectionCard>
+
+        <SectionCard>
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-foreground">
+                Things to Remember
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {activeNotes > 0
+                  ? `${activeNotes} active note${activeNotes === 1 ? "" : "s"}`
+                  : "Nothing saved yet — add a reminder."}
+              </p>
+            </div>
+            <Link
+              to="/notes"
+              className="shrink-0 rounded-2xl bg-muted px-4 py-2.5 text-sm font-semibold text-foreground"
+            >
+              Open
+            </Link>
+          </div>
+        </SectionCard>
+
+        <SectionCard className="bg-gradient-sage">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading text-base font-bold text-sage-foreground">
+                Take a Calm Break
+              </h2>
+              <p className="mt-1 text-sm text-sage-foreground/90">
+                A few guided breaths can reset your day.
+              </p>
+            </div>
+            <Link
+              to="/calm"
+              className="shrink-0 rounded-2xl bg-background/90 px-4 py-2.5 text-sm font-semibold text-foreground shadow-soft"
+            >
+              Start
+            </Link>
+          </div>
+        </SectionCard>
+
 
         <SectionCard>
           <h2 className="font-heading text-base font-bold text-foreground">Progress snapshot</h2>
