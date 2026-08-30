@@ -1,12 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookHeart, Wind, Sparkles, Flame, SmilePlus } from "lucide-react";
+import { BookHeart, Wind, Sparkles, Flame, SmilePlus, StickyNote } from "lucide-react";
 import { AppShell } from "@/components/mindlift/AppShell";
 import { SectionCard } from "@/components/mindlift/SectionCard";
 import { useAuth } from "@/hooks/use-auth";
 import { profileQueryOptions } from "@/lib/profile";
 import { latestMoodQueryOptions, moodEmoji } from "@/lib/mood";
 import { journalListQueryOptions } from "@/lib/journal";
+import { quickNotesQueryOptions } from "@/lib/quick-notes";
+
 
 export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
