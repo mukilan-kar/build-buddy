@@ -84,19 +84,9 @@ function Onboarding() {
 
       <div className="space-y-3">
         {isLast ? (
-          <>
-            <Button asChild size="lg" className="h-12 w-full rounded-2xl text-base">
-              <Link to="/register">Create my account</Link>
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              size="lg"
-              className="h-12 w-full rounded-2xl text-base"
-            >
-              <Link to="/login">I already have an account</Link>
-            </Button>
-          </>
+          <Button asChild size="lg" className="h-12 w-full rounded-2xl text-base">
+            <Link to="/login">Get started</Link>
+          </Button>
         ) : (
           <Button
             size="lg"
