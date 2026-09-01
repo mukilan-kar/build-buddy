@@ -132,8 +132,7 @@ function CalmSessionPage() {
       <GuidedActivitySession
         title={activity.title}
         instructions={activity.instructions}
-        totalSeconds={activity.duration_seconds}
-        onFinish={finish}
+        onFinish={() => finish(0)}
         onExit={() => navigate({ to: "/calm" })}
       />
     );
