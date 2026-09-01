@@ -31,7 +31,7 @@ function Splash() {
     if (loading) return;
     const timer = setTimeout(() => {
       navigate({ to: session ? "/home" : "/onboarding", replace: true });
-    }, 4200);
+    }, 6000);
     return () => clearTimeout(timer);
   }, [loading, session, navigate]);
 
