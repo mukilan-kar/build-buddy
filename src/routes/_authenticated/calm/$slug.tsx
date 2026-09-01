@@ -192,9 +192,15 @@ function CalmSessionPage() {
       <div className="space-y-5">
         <SectionCard>
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-              {formatDuration(activity.duration_seconds)}
-            </span>
+            {pattern ? (
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+                {formatDuration(activity.duration_seconds)}
+              </span>
+            ) : (
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
+                {activity.instructions.length} steps · self-paced
+              </span>
+            )}
             <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-sage">
               {activity.intensity}
             </span>
