@@ -57,7 +57,7 @@ function CalmPage() {
               <h2 className="mb-3 font-heading text-base font-bold text-foreground">Breathing</h2>
               <div className="space-y-3">
                 {breathing.map((activity) => (
-                  <ActivityCard key={activity.id} activity={activity} />
+                  <ActivityCard key={activity.id} activity={activity} timed />
                 ))}
               </div>
             </section>
@@ -103,8 +103,17 @@ function CalmPage() {
 
 function ActivityCard({
   activity,
+  timed = false,
 }: {
-  activity: { slug: string; title: string; description: string; duration_seconds: number; intensity: string };
+  activity: {
+    slug: string;
+    title: string;
+    description: string;
+    duration_seconds: number;
+    intensity: string;
+    instructions: string[];
+  };
+  timed?: boolean;
 }) {
   return (
     <SectionCard>
@@ -116,7 +125,9 @@ function ActivityCard({
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-              {formatDuration(activity.duration_seconds)}
+              {timed
+                ? formatDuration(activity.duration_seconds)
+                : `${activity.instructions.length} steps · self-paced`}
             </span>
             <span className="rounded-full bg-sage-soft px-3 py-1 text-xs font-semibold text-sage">
               {activity.intensity}

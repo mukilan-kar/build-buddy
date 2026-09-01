@@ -1,12 +1,10 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { AuthShell } from "@/components/mindlift/AuthShell";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/login")({
@@ -15,107 +13,99 @@ export const Route = createFileRoute("/login")({
       { title: "Sign in — MindLift" },
       {
         name: "description",
-        content: "Sign in to MindLift to continue your private mood journal and wellness journey.",
+        content: "Sign in to MindLift with Google to continue your private wellness journey.",
       },
       { property: "og:title", content: "Sign in — MindLift" },
       {
         property: "og:description",
-        content: "Welcome back to your calm space. Sign in to MindLift.",
+        content: "Welcome back to your calm space. Continue with Google.",
       },
     ],
   }),
   component: LoginPage,
 });
 
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.5 5.5 0 0 1-2.39 3.61v3h3.86c2.26-2.08 3.58-5.15 3.58-8.8Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.96-1.08 7.95-2.93l-3.87-3c-1.07.72-2.44 1.15-4.08 1.15-3.13 0-5.79-2.11-6.74-4.96H1.28v3.09A12 12 0 0 0 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.26 14.26a7.2 7.2 0 0 1 0-4.52V6.65H1.28a12 12 0 0 0 0 10.7l3.98-3.09Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.43-3.43C17.95 1.17 15.23 0 12 0 7.36 0 3.35 2.67 1.28 6.65l3.98 3.09C6.21 6.86 8.87 4.75 12 4.75Z"
+      />
+    </svg>
+  );
+}
+
 function LoginPage() {
   const navigate = useNavigate();
   const { session } = useAuth();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (session) navigate({ to: "/home", replace: true });
   }, [session, navigate]);
 
-  async function handleSubmit(event: React.FormEvent) {
-    event.preventDefault();
+  async function handleGoogle() {
     setSubmitting(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    setSubmitting(false);
+    try {
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+      });
 
-    if (error) {
-      toast.error(
-        error.message.toLowerCase().includes("invalid")
-          ? "That email or password doesn't look right. Please try again."
-          : "We couldn't sign you in just now. Please try again in a moment.",
-      );
-      return;
+      if (result.error) {
+        setSubmitting(false);
+        toast.error("We couldn't sign you in just now. Please try again.");
+        return;
+      }
+
+      if (result.redirected) return;
+
+      toast.success("Welcome back to MindLift.");
+      navigate({ to: "/home", replace: true });
+    } catch {
+      setSubmitting(false);
+      toast.error("Sign-in was cancelled. You can try again whenever you're ready.");
     }
-    toast.success("Welcome back to MindLift.");
-    navigate({ to: "/home", replace: true });
   }
 
   return (
     <AuthShell
-      title="Welcome back"
-      description="Your space is exactly how you left it. Take a breath and continue."
+      title="Welcome Back 🌿"
+      description="Your space is exactly how you left it. Sign in with Google to continue."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="h-12 rounded-2xl"
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor="password">Password</Label>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Your password"
-            className="h-12 rounded-2xl"
-          />
-        </div>
-
-        <div className="text-right">
-          <Link to="/forgot-password" className="text-sm font-semibold text-primary">
-            Forgot password?
-          </Link>
-        </div>
-
+      <div className="space-y-4">
         <Button
-          type="submit"
+          type="button"
           size="lg"
+          variant="outline"
           disabled={submitting}
-          className="h-12 w-full rounded-2xl text-base"
+          onClick={handleGoogle}
+          className="h-12 w-full gap-3 rounded-2xl bg-card text-base font-semibold"
         >
-          {submitting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : "Sign in"}
+          {submitting ? (
+            <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+          ) : (
+            <GoogleIcon />
+          )}
+          Continue with Google
         </Button>
 
-        <p className="pt-1 text-center text-sm text-muted-foreground">
-          New to MindLift?{" "}
-          <Link to="/register" className="font-semibold text-primary">
-            Create an account
-          </Link>
+        <p className="text-center text-xs leading-relaxed text-muted-foreground">
+          Your journal and mood data stay private to your account.
         </p>
-      </form>
+      </div>
     </AuthShell>
   );
 }
