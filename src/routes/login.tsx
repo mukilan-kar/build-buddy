@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { AuthShell } from "@/components/mindlift/AuthShell";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
 import { useAuth } from "@/hooks/use-auth";
 
 export const Route = createFileRoute("/login")({
@@ -60,20 +60,20 @@ function LoginPage() {
   async function handleGoogle() {
     setSubmitting(true);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: window.location.origin,
-          queryParams: {
-            prompt: "select_account",
-          },
-        },
+      const result = await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
       });
 
-      if (error) {
+      if (result.error) {
         setSubmitting(false);
         toast.error("We couldn't sign you in just now. Please try again.");
+        return;
       }
+
+      if (result.redirected) return;
+
+      toast.success("Welcome back to MindLift.");
+      navigate({ to: "/home", replace: true });
     } catch {
       setSubmitting(false);
       toast.error("Sign-in was cancelled. You can try again whenever you're ready.");
