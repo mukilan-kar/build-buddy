@@ -91,6 +91,225 @@ export type Database = {
           },
         ]
       }
+      affirmation_favorites: {
+        Row: {
+          affirmation_id: string | null
+          created_at: string
+          custom_text: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          affirmation_id?: string | null
+          created_at?: string
+          custom_text?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          affirmation_id?: string | null
+          created_at?: string
+          custom_text?: string | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affirmation_favorites_affirmation_id_fkey"
+            columns: ["affirmation_id"]
+            isOneToOne: false
+            referencedRelation: "affirmations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      affirmations: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          text: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          text: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          text?: string
+        }
+        Relationships: []
+      }
+      communication_challenges: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          difficulty: string
+          id: string
+          kind: string
+          scenario: string | null
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string
+          difficulty?: string
+          id?: string
+          kind?: string
+          scenario?: string | null
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          difficulty?: string
+          id?: string
+          kind?: string
+          scenario?: string | null
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      communication_progress: {
+        Row: {
+          ai_feedback: Json | null
+          category: string
+          challenge_id: string
+          completed_at: string
+          id: string
+          response: string | null
+          skill_score: number | null
+          user_id: string
+        }
+        Insert: {
+          ai_feedback?: Json | null
+          category: string
+          challenge_id: string
+          completed_at?: string
+          id?: string
+          response?: string | null
+          skill_score?: number | null
+          user_id: string
+        }
+        Update: {
+          ai_feedback?: Json | null
+          category?: string
+          challenge_id?: string
+          completed_at?: string
+          id?: string
+          response?: string | null
+          skill_score?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "communication_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "communication_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      confidence_challenges: {
+        Row: {
+          created_at: string
+          description: string
+          difficulty: string
+          id: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          difficulty?: string
+          id?: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          difficulty?: string
+          id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      confidence_journal: {
+        Row: {
+          category: string
+          content: string
+          created_at: string
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category?: string
+          content: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      confidence_progress: {
+        Row: {
+          challenge_id: string
+          completed: boolean
+          completed_at: string
+          completed_on: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          challenge_id: string
+          completed?: boolean
+          completed_at?: string
+          completed_on?: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          challenge_id?: string
+          completed?: boolean
+          completed_at?: string
+          completed_on?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "confidence_progress_challenge_id_fkey"
+            columns: ["challenge_id"]
+            isOneToOne: false
+            referencedRelation: "confidence_challenges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       journal_entries: {
         Row: {
           content: string
