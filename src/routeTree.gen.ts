@@ -20,6 +20,7 @@ import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticate
 import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
 import { Route as AuthenticatedCalmIndexRouteImport } from './routes/_authenticated/calm/index'
 import { Route as AuthenticatedCalmSlugRouteImport } from './routes/_authenticated/calm/$slug'
+import { Route as AuthenticatedGrowIndexRouteImport } from './routes/_authenticated/grow/index'
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal/index'
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal/$entryId'
 import { Route as AuthenticatedJournalNewRouteImport } from './routes/_authenticated/journal/new'
@@ -78,6 +79,11 @@ const AuthenticatedCalmSlugRoute = AuthenticatedCalmSlugRouteImport.update({
   path: '/calm/$slug',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGrowIndexRoute = AuthenticatedGrowIndexRouteImport.update({
+  id: '/grow/',
+  path: '/grow/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedJournalIndexRoute =
   AuthenticatedJournalIndexRouteImport.update({
     id: '/journal/',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
   '/calm/': typeof AuthenticatedCalmIndexRoute
+  '/grow/': typeof AuthenticatedGrowIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRoutesByTo {
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/journal/new': typeof AuthenticatedJournalNewRoute
   '/calm': typeof AuthenticatedCalmIndexRoute
+  '/grow': typeof AuthenticatedGrowIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRoutesById {
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/_authenticated/journal/$entryId': typeof AuthenticatedJournalEntryIdRoute
   '/_authenticated/journal/new': typeof AuthenticatedJournalNewRoute
   '/_authenticated/calm/': typeof AuthenticatedCalmIndexRoute
+  '/_authenticated/grow/': typeof AuthenticatedGrowIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
 }
 export interface FileRouteTypes {
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/journal/$entryId'
     | '/journal/new'
     | '/calm/'
+    | '/grow/'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/journal/$entryId'
     | '/journal/new'
     | '/calm'
+    | '/grow'
     | '/journal'
   id:
     | '__root__'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/_authenticated/journal/$entryId'
     | '/_authenticated/journal/new'
     | '/_authenticated/calm/'
+    | '/_authenticated/grow/'
     | '/_authenticated/journal/'
   fileRoutesById: FileRoutesById
 }
@@ -278,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCalmSlugRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grow/': {
+      id: '/_authenticated/grow/'
+      path: '/grow'
+      fullPath: '/grow/'
+      preLoaderRoute: typeof AuthenticatedGrowIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/journal/': {
       id: '/_authenticated/journal/'
       path: '/journal'
@@ -312,6 +331,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedJournalEntryIdRoute: typeof AuthenticatedJournalEntryIdRoute
   AuthenticatedJournalNewRoute: typeof AuthenticatedJournalNewRoute
   AuthenticatedCalmIndexRoute: typeof AuthenticatedCalmIndexRoute
+  AuthenticatedGrowIndexRoute: typeof AuthenticatedGrowIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
 }
 
@@ -325,6 +345,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedJournalEntryIdRoute: AuthenticatedJournalEntryIdRoute,
   AuthenticatedJournalNewRoute: AuthenticatedJournalNewRoute,
   AuthenticatedCalmIndexRoute: AuthenticatedCalmIndexRoute,
+  AuthenticatedGrowIndexRoute: AuthenticatedGrowIndexRoute,
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
 }
 
