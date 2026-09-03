@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
-import { Route as AuthenticatedGrowRouteImport } from './routes/_authenticated/grow'
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedMoodRouteImport } from './routes/_authenticated/mood'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
@@ -43,11 +42,6 @@ const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedGrowRoute = AuthenticatedGrowRouteImport.update({
-  id: '/grow',
-  path: '/grow',
-  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
   id: '/home',
@@ -106,7 +100,6 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
-  '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
   '/notes': typeof AuthenticatedNotesRoute
@@ -122,7 +115,6 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
-  '/grow': typeof AuthenticatedGrowRoute
   '/home': typeof AuthenticatedHomeRoute
   '/mood': typeof AuthenticatedMoodRoute
   '/notes': typeof AuthenticatedNotesRoute
@@ -140,7 +132,6 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
-  '/_authenticated/grow': typeof AuthenticatedGrowRoute
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/mood': typeof AuthenticatedMoodRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
@@ -158,7 +149,6 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/onboarding'
-    | '/grow'
     | '/home'
     | '/mood'
     | '/notes'
@@ -174,7 +164,6 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/onboarding'
-    | '/grow'
     | '/home'
     | '/mood'
     | '/notes'
@@ -191,7 +180,6 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/login'
     | '/onboarding'
-    | '/_authenticated/grow'
     | '/_authenticated/home'
     | '/_authenticated/mood'
     | '/_authenticated/notes'
@@ -240,13 +228,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/grow': {
-      id: '/_authenticated/grow'
-      path: '/grow'
-      fullPath: '/grow'
-      preLoaderRoute: typeof AuthenticatedGrowRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/home': {
       id: '/_authenticated/home'
@@ -322,7 +303,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedGrowRoute: typeof AuthenticatedGrowRoute
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedMoodRoute: typeof AuthenticatedMoodRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
@@ -336,7 +316,6 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedGrowRoute: AuthenticatedGrowRoute,
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedMoodRoute: AuthenticatedMoodRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
