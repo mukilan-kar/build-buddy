@@ -25,6 +25,7 @@ import { Route as AuthenticatedGrowConfidenceRouteImport } from './routes/_authe
 import { Route as AuthenticatedJournalIndexRouteImport } from './routes/_authenticated/journal/index'
 import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authenticated/journal/$entryId'
 import { Route as AuthenticatedJournalNewRouteImport } from './routes/_authenticated/journal/new'
+import { Route as AuthenticatedGrowCommunicationIndexRouteImport } from './routes/_authenticated/grow/communication/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -108,6 +109,12 @@ const AuthenticatedJournalNewRoute = AuthenticatedJournalNewRouteImport.update({
   path: '/journal/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGrowCommunicationIndexRoute =
+  AuthenticatedGrowCommunicationIndexRouteImport.update({
+    id: '/grow/communication/',
+    path: '/grow/communication/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/calm/': typeof AuthenticatedCalmIndexRoute
   '/grow/': typeof AuthenticatedGrowIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
+  '/grow/communication/': typeof AuthenticatedGrowCommunicationIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -142,6 +150,7 @@ export interface FileRoutesByTo {
   '/calm': typeof AuthenticatedCalmIndexRoute
   '/grow': typeof AuthenticatedGrowIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
+  '/grow/communication': typeof AuthenticatedGrowCommunicationIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -161,6 +170,7 @@ export interface FileRoutesById {
   '/_authenticated/calm/': typeof AuthenticatedCalmIndexRoute
   '/_authenticated/grow/': typeof AuthenticatedGrowIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
+  '/_authenticated/grow/communication/': typeof AuthenticatedGrowCommunicationIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/calm/'
     | '/grow/'
     | '/journal/'
+    | '/grow/communication/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/calm'
     | '/grow'
     | '/journal'
+    | '/grow/communication'
   id:
     | '__root__'
     | '/'
@@ -215,6 +227,7 @@ export interface FileRouteTypes {
     | '/_authenticated/calm/'
     | '/_authenticated/grow/'
     | '/_authenticated/journal/'
+    | '/_authenticated/grow/communication/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -338,6 +351,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedJournalNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grow/communication/': {
+      id: '/_authenticated/grow/communication/'
+      path: '/grow/communication'
+      fullPath: '/grow/communication/'
+      preLoaderRoute: typeof AuthenticatedGrowCommunicationIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -354,6 +374,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCalmIndexRoute: typeof AuthenticatedCalmIndexRoute
   AuthenticatedGrowIndexRoute: typeof AuthenticatedGrowIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
+  AuthenticatedGrowCommunicationIndexRoute: typeof AuthenticatedGrowCommunicationIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -369,6 +390,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCalmIndexRoute: AuthenticatedCalmIndexRoute,
   AuthenticatedGrowIndexRoute: AuthenticatedGrowIndexRoute,
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
+  AuthenticatedGrowCommunicationIndexRoute:
+    AuthenticatedGrowCommunicationIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
