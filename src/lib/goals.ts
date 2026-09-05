@@ -193,9 +193,11 @@ export async function updateMilestone(
   id: string,
   patch: { title?: string; completed?: boolean },
 ) {
-  const payload: Record<string, unknown> = { ...patch };
+  const payload: { title?: string; completed?: boolean; completed_at?: string | null } = {
+    ...patch,
+  };
   if (patch.completed !== undefined) {
-    payload["completed_at"] = patch.completed ? new Date().toISOString() : null;
+    payload.completed_at = patch.completed ? new Date().toISOString() : null;
   }
   const { error } = await supabase.from("goal_milestones").update(payload).eq("id", id);
   if (error) throw error;
