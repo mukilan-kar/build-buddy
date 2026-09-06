@@ -27,6 +27,9 @@ import { Route as AuthenticatedJournalEntryIdRouteImport } from './routes/_authe
 import { Route as AuthenticatedJournalNewRouteImport } from './routes/_authenticated/journal/new'
 import { Route as AuthenticatedGrowCommunicationIndexRouteImport } from './routes/_authenticated/grow/communication/index'
 import { Route as AuthenticatedGrowCommunicationChallengeIdRouteImport } from './routes/_authenticated/grow/communication/$challengeId'
+import { Route as AuthenticatedGrowGoalsIndexRouteImport } from './routes/_authenticated/grow/goals/index'
+import { Route as AuthenticatedGrowGoalsGoalIdRouteImport } from './routes/_authenticated/grow/goals/$goalId'
+import { Route as AuthenticatedGrowGoalsNewRouteImport } from './routes/_authenticated/grow/goals/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -122,6 +125,24 @@ const AuthenticatedGrowCommunicationChallengeIdRoute =
     path: '/grow/communication/$challengeId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedGrowGoalsIndexRoute =
+  AuthenticatedGrowGoalsIndexRouteImport.update({
+    id: '/grow/goals/',
+    path: '/grow/goals/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGrowGoalsGoalIdRoute =
+  AuthenticatedGrowGoalsGoalIdRouteImport.update({
+    id: '/grow/goals/$goalId',
+    path: '/grow/goals/$goalId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGrowGoalsNewRoute =
+  AuthenticatedGrowGoalsNewRouteImport.update({
+    id: '/grow/goals/new',
+    path: '/grow/goals/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -140,7 +161,10 @@ export interface FileRoutesByFullPath {
   '/grow/': typeof AuthenticatedGrowIndexRoute
   '/journal/': typeof AuthenticatedJournalIndexRoute
   '/grow/communication/$challengeId': typeof AuthenticatedGrowCommunicationChallengeIdRoute
+  '/grow/goals/$goalId': typeof AuthenticatedGrowGoalsGoalIdRoute
+  '/grow/goals/new': typeof AuthenticatedGrowGoalsNewRoute
   '/grow/communication/': typeof AuthenticatedGrowCommunicationIndexRoute
+  '/grow/goals/': typeof AuthenticatedGrowGoalsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -159,7 +183,10 @@ export interface FileRoutesByTo {
   '/grow': typeof AuthenticatedGrowIndexRoute
   '/journal': typeof AuthenticatedJournalIndexRoute
   '/grow/communication/$challengeId': typeof AuthenticatedGrowCommunicationChallengeIdRoute
+  '/grow/goals/$goalId': typeof AuthenticatedGrowGoalsGoalIdRoute
+  '/grow/goals/new': typeof AuthenticatedGrowGoalsNewRoute
   '/grow/communication': typeof AuthenticatedGrowCommunicationIndexRoute
+  '/grow/goals': typeof AuthenticatedGrowGoalsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,7 +207,10 @@ export interface FileRoutesById {
   '/_authenticated/grow/': typeof AuthenticatedGrowIndexRoute
   '/_authenticated/journal/': typeof AuthenticatedJournalIndexRoute
   '/_authenticated/grow/communication/$challengeId': typeof AuthenticatedGrowCommunicationChallengeIdRoute
+  '/_authenticated/grow/goals/$goalId': typeof AuthenticatedGrowGoalsGoalIdRoute
+  '/_authenticated/grow/goals/new': typeof AuthenticatedGrowGoalsNewRoute
   '/_authenticated/grow/communication/': typeof AuthenticatedGrowCommunicationIndexRoute
+  '/_authenticated/grow/goals/': typeof AuthenticatedGrowGoalsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -201,7 +231,10 @@ export interface FileRouteTypes {
     | '/grow/'
     | '/journal/'
     | '/grow/communication/$challengeId'
+    | '/grow/goals/$goalId'
+    | '/grow/goals/new'
     | '/grow/communication/'
+    | '/grow/goals/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -220,7 +253,10 @@ export interface FileRouteTypes {
     | '/grow'
     | '/journal'
     | '/grow/communication/$challengeId'
+    | '/grow/goals/$goalId'
+    | '/grow/goals/new'
     | '/grow/communication'
+    | '/grow/goals'
   id:
     | '__root__'
     | '/'
@@ -240,7 +276,10 @@ export interface FileRouteTypes {
     | '/_authenticated/grow/'
     | '/_authenticated/journal/'
     | '/_authenticated/grow/communication/$challengeId'
+    | '/_authenticated/grow/goals/$goalId'
+    | '/_authenticated/grow/goals/new'
     | '/_authenticated/grow/communication/'
+    | '/_authenticated/grow/goals/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -378,6 +417,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGrowCommunicationChallengeIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/grow/goals/': {
+      id: '/_authenticated/grow/goals/'
+      path: '/grow/goals'
+      fullPath: '/grow/goals/'
+      preLoaderRoute: typeof AuthenticatedGrowGoalsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/grow/goals/$goalId': {
+      id: '/_authenticated/grow/goals/$goalId'
+      path: '/grow/goals/$goalId'
+      fullPath: '/grow/goals/$goalId'
+      preLoaderRoute: typeof AuthenticatedGrowGoalsGoalIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/grow/goals/new': {
+      id: '/_authenticated/grow/goals/new'
+      path: '/grow/goals/new'
+      fullPath: '/grow/goals/new'
+      preLoaderRoute: typeof AuthenticatedGrowGoalsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -395,7 +455,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGrowIndexRoute: typeof AuthenticatedGrowIndexRoute
   AuthenticatedJournalIndexRoute: typeof AuthenticatedJournalIndexRoute
   AuthenticatedGrowCommunicationChallengeIdRoute: typeof AuthenticatedGrowCommunicationChallengeIdRoute
+  AuthenticatedGrowGoalsGoalIdRoute: typeof AuthenticatedGrowGoalsGoalIdRoute
+  AuthenticatedGrowGoalsNewRoute: typeof AuthenticatedGrowGoalsNewRoute
   AuthenticatedGrowCommunicationIndexRoute: typeof AuthenticatedGrowCommunicationIndexRoute
+  AuthenticatedGrowGoalsIndexRoute: typeof AuthenticatedGrowGoalsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -413,8 +476,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedJournalIndexRoute: AuthenticatedJournalIndexRoute,
   AuthenticatedGrowCommunicationChallengeIdRoute:
     AuthenticatedGrowCommunicationChallengeIdRoute,
+  AuthenticatedGrowGoalsGoalIdRoute: AuthenticatedGrowGoalsGoalIdRoute,
+  AuthenticatedGrowGoalsNewRoute: AuthenticatedGrowGoalsNewRoute,
   AuthenticatedGrowCommunicationIndexRoute:
     AuthenticatedGrowCommunicationIndexRoute,
+  AuthenticatedGrowGoalsIndexRoute: AuthenticatedGrowGoalsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
