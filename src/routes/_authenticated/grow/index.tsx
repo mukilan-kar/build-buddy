@@ -29,8 +29,11 @@ function GrowPage() {
   const { user } = useAuth();
   const { data: confidence } = useQuery(confidenceProgressQueryOptions(user?.id));
   const { data: communication } = useQuery(communicationProgressQueryOptions(user?.id));
+  const { data: goals } = useQuery(goalsQueryOptions(user?.id));
 
   const stats = calcConfidenceStats(confidence ?? []);
+  const activeGoals = (goals ?? []).filter((g) => g.status !== "completed").length;
+  const completedGoals = (goals ?? []).filter((g) => g.status === "completed").length;
 
   return (
     <AppShell title="Grow" subtitle="Small steps, real confidence">
