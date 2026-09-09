@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { MessagesSquare, Sparkles } from "lucide-react";
+import { MessagesSquare, Sparkles, Target } from "lucide-react";
 import { AppShell } from "@/components/mindlift/AppShell";
 import { SectionCard } from "@/components/mindlift/SectionCard";
 import { useAuth } from "@/hooks/use-auth";
