@@ -80,6 +80,27 @@ function GrowPage() {
             </div>
           </SectionCard>
         </Link>
+
+        <Link to="/grow/goals" className="block active:scale-[0.99]">
+          <SectionCard>
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+                <Target className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h2 className="font-heading text-base font-bold text-foreground">Personal Goals</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  Set goals, add milestones and track your own progress.
+                </p>
+                <p className="mt-2 text-xs font-semibold text-secondary-foreground">
+                  {goals?.length
+                    ? `${activeGoals} active · ${completedGoals} completed`
+                    : "Create your first goal"}
+                </p>
+              </div>
+            </div>
+          </SectionCard>
+        </Link>
       </div>
     </AppShell>
   );
