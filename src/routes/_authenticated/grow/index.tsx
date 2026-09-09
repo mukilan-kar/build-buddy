@@ -6,6 +6,7 @@ import { SectionCard } from "@/components/mindlift/SectionCard";
 import { useAuth } from "@/hooks/use-auth";
 import { calcConfidenceStats, confidenceProgressQueryOptions } from "@/lib/confidence";
 import { communicationProgressQueryOptions } from "@/lib/communication";
+import { goalsQueryOptions } from "@/lib/goals";
 
 export const Route = createFileRoute("/_authenticated/grow/")({
   head: () => ({
