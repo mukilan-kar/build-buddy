@@ -19,6 +19,8 @@ export const Route = createFileRoute("/_authenticated/progress")({
       { name: "description", content: "See your mood trends, streaks and personal goals as your MindLift journey grows." },
       { property: "og:title", content: "Progress — MindLift" },
       { property: "og:description", content: "Mood trends, streaks and goals in one calm view." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProgressPage,
