@@ -10,7 +10,7 @@ import { moodEmoji } from "@/lib/mood";
 import { calcConfidenceStats, confidenceBadges } from "@/lib/confidence";
 import { summariseSkills } from "@/lib/communication";
 import { calcGoalProgress } from "@/lib/goals";
-import { buildRecentActivity, dailyCounts, formatWhen, progressQueryOptions, type ProgressData } from "@/lib/progress";
+import { buildRecentActivity, formatWhen, monthlyCounts, progressQueryOptions, type ProgressData } from "@/lib/progress";
 
 export const Route = createFileRoute("/_authenticated/progress")({
   head: () => ({
@@ -122,7 +122,7 @@ function Dashboard({ data }: { data: ProgressData }) {
   const lastWeek = avgBetween(14, 7);
 
   // Journal
-  const journalDaily = dailyCounts(data.journals.map((j) => j.created_at));
+  const journalMonthly = monthlyCounts(data.journals.map((j) => j.created_at));
   const patternCounts = Object.entries(
     data.analyses.flatMap((a) => a.emotional_patterns).reduce<Record<string, number>>((acc, p) => ({ ...acc, [p]: (acc[p] ?? 0) + 1 }), {}),
   ).sort((a, b) => b[1] - a[1]);
@@ -140,7 +140,7 @@ function Dashboard({ data }: { data: ProgressData }) {
   const calmMinutes = Math.round(data.completions.reduce((s, c) => s + (c.duration_seconds ?? 0), 0) / 60);
 
   const recent = buildRecentActivity(data);
-  const activityDaily = dailyCounts(recent.length ? buildRecentActivity(data, 10000).map((r) => r.at) : []);
+  const activityMonthly = monthlyCounts(buildRecentActivity(data, 10000).map((r) => r.at));
 
   return (
     <div className="space-y-4">
@@ -213,10 +213,10 @@ function Dashboard({ data }: { data: ProgressData }) {
             <p className="mt-1 text-sm text-muted-foreground">
               {data.journals.length} entr{data.journals.length === 1 ? "y" : "ies"} · {data.analyses.length} with AI insight · last written {data.journals[0]?.created_at ? formatWhen(data.journals[0].created_at) : "—"}
             </p>
-            {data.journals.length >= 2 && journalDaily.some((day) => day.count > 0) ? (
+            {data.journals.length >= 2 && journalMonthly.some((month) => month.count > 0) ? (
               <div className="mt-3 h-36 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={journalDaily} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
+                  <BarChart data={journalMonthly} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
                     <XAxis dataKey="label" tick={axisTick} interval="preserveStartEnd" />
                     <YAxis allowDecimals={false} tick={axisTick} />
                     <Tooltip />
@@ -345,10 +345,10 @@ function Dashboard({ data }: { data: ProgressData }) {
           <Empty>Keep using MindLift to build your progress history.</Empty>
         ) : (
           <>
-            {recent.length >= 3 && activityDaily.some((day) => day.count > 0) ? (
+            {recent.length >= 3 && activityMonthly.some((month) => month.count > 0) ? (
               <div className="mt-3 h-32 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={activityDaily} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
+                  <BarChart data={activityMonthly} margin={{ top: 5, right: 8, left: -24, bottom: 0 }}>
                     <XAxis dataKey="label" tick={axisTick} interval="preserveStartEnd" />
                     <YAxis allowDecimals={false} tick={axisTick} />
                     <Tooltip />
