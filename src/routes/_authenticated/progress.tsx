@@ -209,7 +209,7 @@ function Dashboard({ data }: { data: ProgressData }) {
         ) : (
           <>
             <p className="mt-1 text-sm text-muted-foreground">
-              {data.journals.length} entr{data.journals.length === 1 ? "y" : "ies"} · {data.analyses.length} with AI insight · last written {formatWhen(data.journals[0].created_at)}
+              {data.journals.length} entr{data.journals.length === 1 ? "y" : "ies"} · {data.analyses.length} with AI insight · last written {data.journals[0]?.created_at ? formatWhen(data.journals[0].created_at) : "—"}
             </p>
             {data.journals.length >= 2 && journalDaily.some((day) => day.count > 0) ? (
               <div className="mt-3 h-36 w-full">
