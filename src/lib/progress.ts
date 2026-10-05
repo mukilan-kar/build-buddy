@@ -89,17 +89,23 @@ export function buildRecentActivity(d: ProgressData, limit = 10): ActivityItem[]
   return items.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);
 }
 
-/** Counts records per local day for the last `days` days (oldest first). */
-export function dailyCounts(dates: string[], days = 14) {
-  const out: { day: string; label: string; count: number }[] = [];
-  const now = new Date();
-  for (let i = days - 1; i >= 0; i -= 1) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    const key = d.toDateString();
+/** Counts actual records per calendar month, anchored to the latest real record. */
+export function monthlyCounts(dates: string[], months = 6) {
+  if (!dates.length) return [];
+  const latest = dates.reduce((a, b) => (new Date(a) > new Date(b) ? a : b));
+  const anchor = new Date(latest);
+  const end = new Date(anchor.getFullYear(), anchor.getMonth(), 1);
+  const out: { month: string; label: string; count: number }[] = [];
+  for (let i = months - 1; i >= 0; i -= 1) {
+    const d = new Date(end.getFullYear(), end.getMonth() - i, 1);
+    const key = `${d.getFullYear()}-${d.getMonth()}`;
     out.push({
-      day: key,
-      label: d.toLocaleDateString(undefined, { day: "numeric", month: "short" }),
-      count: dates.filter((x) => new Date(x).toDateString() === key).length,
+      month: key,
+      label: d.toLocaleDateString(undefined, { month: "short", year: "2-digit" }),
+      count: dates.filter((x) => {
+        const date = new Date(x);
+        return `${date.getFullYear()}-${date.getMonth()}` === key;
+      }).length,
     });
   }
   return out;
