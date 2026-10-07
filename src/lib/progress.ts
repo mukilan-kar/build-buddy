@@ -82,6 +82,7 @@ export function buildRecentActivity(d: ProgressData, limit = 10): ActivityItem[]
     ...d.confidence.map((x) => ({ id: `cf${x.id}`, kind: "Confidence", title: confTitle.get(x.challenge_id) ?? "Confidence challenge", at: x.completed_at })),
     ...d.communication.map((x) => ({ id: `cm${x.id}`, kind: "Communication", title: commTitle.get(x.challenge_id) ?? "Communication practice", at: x.completed_at })),
     ...d.goals.map((x) => ({ id: `g${x.id}`, kind: "Goal", title: `Created goal: ${x.title}`, at: x.created_at })),
+    ...d.checkins.map((x) => ({ id: `ci${x.id}`, kind: "Goal", title: `Checked in: ${goalTitle.get(x.goal_id) ?? "Personal goal"}`, at: x.created_at })),
     ...d.milestones
       .filter((x) => x.completed && x.completed_at)
       .map((x) => ({ id: `ms${x.id}`, kind: "Goal", title: `Milestone done: ${x.title}${goalTitle.get(x.goal_id) ? ` (${goalTitle.get(x.goal_id)})` : ""}`, at: x.completed_at as string })),
