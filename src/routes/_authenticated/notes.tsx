@@ -42,7 +42,13 @@ function formatWhen(iso: string) {
 function NotesPage() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { data: notes, isLoading, isError } = useQuery(quickNotesQueryOptions(user?.id));
+  const {
+    data: notes,
+    isLoading,
+    isError,
+    refetch,
+    isFetching,
+  } = useQuery(quickNotesQueryOptions(user?.id));
 
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState("");
@@ -155,13 +161,21 @@ function NotesPage() {
               We couldn't reach your notes right now. Check your connection and try again in a
               moment.
             </p>
+            <Button
+              variant="outline"
+              onClick={() => void refetch()}
+              disabled={isFetching}
+              className="mt-3 h-10 rounded-xl"
+            >
+              {isFetching ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+              Try again
+            </Button>
           </SectionCard>
         ) : notes && notes.length === 0 ? (
           <SectionCard className="text-center">
-            <h2 className="font-heading text-base font-bold text-foreground">No reminders yet</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Add something you want to remember.
-            </p>
+            <h2 className="font-heading text-base font-bold text-foreground">
+              Nothing to remember yet.
+            </h2>
           </SectionCard>
         ) : (
           <div className="space-y-4">
