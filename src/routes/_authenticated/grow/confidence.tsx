@@ -49,6 +49,8 @@ export const Route = createFileRoute("/_authenticated/grow/confidence")({
       },
       { property: "og:title", content: "Build Your Confidence — MindLift" },
       { property: "og:description", content: "Small steps. Stronger you." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ConfidencePage,

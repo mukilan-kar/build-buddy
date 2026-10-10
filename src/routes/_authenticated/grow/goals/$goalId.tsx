@@ -35,6 +35,8 @@ export const Route = createFileRoute("/_authenticated/grow/goals/$goalId")({
       },
       { property: "og:title", content: "Goal Detail — MindLift" },
       { property: "og:description", content: "Your milestones, check-ins and progress in one place." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GoalDetailPage,

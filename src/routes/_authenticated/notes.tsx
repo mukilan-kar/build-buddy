@@ -25,6 +25,8 @@ export const Route = createFileRoute("/_authenticated/notes")({
       },
       { property: "og:title", content: "Things to Remember — MindLift" },
       { property: "og:description", content: "Quick notes and reminders, kept private to you." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: NotesPage,

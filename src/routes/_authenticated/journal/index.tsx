@@ -16,6 +16,8 @@ export const Route = createFileRoute("/_authenticated/journal/")({
       },
       { property: "og:title", content: "Journal — MindLift" },
       { property: "og:description", content: "Write privately and revisit your reflections." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: JournalPage,

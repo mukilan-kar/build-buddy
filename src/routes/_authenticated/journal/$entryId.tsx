@@ -29,6 +29,8 @@ export const Route = createFileRoute("/_authenticated/journal/$entryId")({
       },
       { property: "og:title", content: "Journal entry — MindLift" },
       { property: "og:description", content: "Your entry and its MindLift wellness insight." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: EntryPage,

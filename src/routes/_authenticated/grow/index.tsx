@@ -21,6 +21,8 @@ export const Route = createFileRoute("/_authenticated/grow/")({
         property: "og:description",
         content: "Confidence and communication practice, one small step at a time.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GrowPage,

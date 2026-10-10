@@ -27,6 +27,8 @@ export const Route = createFileRoute("/_authenticated/grow/communication/")({
       },
       { property: "og:title", content: "Improve Your Communication — MindLift" },
       { property: "og:description", content: "Everyday practice for real conversations." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CommunicationPage,

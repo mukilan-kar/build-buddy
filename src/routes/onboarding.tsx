@@ -39,6 +39,8 @@ export const Route = createFileRoute("/onboarding")({
         property: "og:description",
         content: "Mood journaling, calming exercises and confidence growth in one calm app.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Onboarding,
