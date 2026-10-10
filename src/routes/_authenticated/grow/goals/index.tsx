@@ -27,6 +27,8 @@ export const Route = createFileRoute("/_authenticated/grow/goals/")({
         property: "og:description",
         content: "Create goals, add milestones and watch your progress grow.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: GoalsPage,

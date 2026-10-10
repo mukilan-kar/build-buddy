@@ -20,6 +20,8 @@ export const Route = createFileRoute("/login")({
         property: "og:description",
         content: "Welcome back to your calm space. Continue with Google.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LoginPage,

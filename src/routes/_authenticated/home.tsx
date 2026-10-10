@@ -20,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/home")({
       },
       { property: "og:title", content: "Home — MindLift" },
       { property: "og:description", content: "Your daily MindLift check-in and quick actions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: HomePage,

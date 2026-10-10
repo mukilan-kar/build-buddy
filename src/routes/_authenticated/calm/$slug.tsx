@@ -27,6 +27,8 @@ export const Route = createFileRoute("/_authenticated/calm/$slug")({
       },
       { property: "og:title", content: "Calm session — MindLift" },
       { property: "og:description", content: "Follow a gentle guided session, step by step." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CalmSessionPage,

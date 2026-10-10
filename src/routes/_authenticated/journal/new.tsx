@@ -20,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/journal/new")({
       },
       { property: "og:title", content: "New entry — MindLift" },
       { property: "og:description", content: "Write freely or follow a gentle guided prompt." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: NewEntryPage,

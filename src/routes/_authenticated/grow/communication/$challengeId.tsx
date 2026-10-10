@@ -26,6 +26,8 @@ export const Route = createFileRoute("/_authenticated/grow/communication/$challe
       },
       { property: "og:title", content: "Practice scenario — MindLift" },
       { property: "og:description", content: "Practice a real conversation, safely." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ScenarioPage,

@@ -18,6 +18,8 @@ export const Route = createFileRoute("/")({
         content:
           "Track your mood, journal privately, breathe, and grow your confidence in one calm space.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Splash,

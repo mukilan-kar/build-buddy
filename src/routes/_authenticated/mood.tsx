@@ -20,6 +20,8 @@ export const Route = createFileRoute("/_authenticated/mood")({
       },
       { property: "og:title", content: "Mood check-in — MindLift" },
       { property: "og:description", content: "Log how you feel right now in a few taps." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: MoodPage,

@@ -22,6 +22,8 @@ export const Route = createFileRoute("/_authenticated/calm/")({
       },
       { property: "og:title", content: "Calm — MindLift" },
       { property: "og:description", content: "Breathe, ground yourself and ease tension." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CalmPage,

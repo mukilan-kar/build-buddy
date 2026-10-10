@@ -22,6 +22,8 @@ export const Route = createFileRoute("/_authenticated/profile")({
       },
       { property: "og:title", content: "Profile — MindLift" },
       { property: "og:description", content: "Manage your MindLift account and preferences." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProfilePage,
